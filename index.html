@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-weather="spring">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06120f" />
+  <title>Kanishkar K — Bioluminescent Living Forest &amp; Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Reading Progress Hairline -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Bioluminescent Lantern Cursor Spotlight -->
+  <div class="lantern-cursor" id="lantern-cursor" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Interactive Atmospheric & Wildlife Canvases -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="forest-canvas" aria-hidden="true"></canvas>
+  <canvas id="wildlife-canvas" aria-hidden="true"></canvas>
+
+  <!-- Signature "Roots-to-Circuits" Scroll Spine -->
+  <aside class="roots-circuit-spine" aria-hidden="true">
+    <svg viewBox="0 0 64 700" preserveAspectRatio="none" class="spine-svg">
+      <defs>
+        <linearGradient id="spineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5eead4" />
+          <stop offset="48%" stop-color="#34d399" />
+          <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+      </defs>
+      <!-- Continuous morphing path: Organic Roots (top) -> 45-deg PCB Circuit Traces (bottom) -->
+      <path id="spine-path"
+            d="M32,0 C14,65 48,125 28,195 C14,245 46,285 32,340 L32,380 L48,396 L48,470 L24,494 L24,575 L38,589 L38,700"
+            fill="none" stroke="rgba(94, 234, 212, 0.14)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="spine-glow-path"
+            d="M32,0 C14,65 48,125 28,195 C14,245 46,285 32,340 L32,380 L48,396 L48,470 L24,494 L24,575 L38,589 L38,700"
+            fill="none" stroke="url(#spineGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Organic root tendrils (top) -->
+      <path class="spine-branch" data-at="0.12" d="M26,75 C12,86 8,104 16,118" fill="none" stroke="#5eead4" stroke-width="1.5" />
+      <path class="spine-branch" data-at="0.28" d="M34,195 C50,206 54,224 44,238" fill="none" stroke="#34d399" stroke-width="1.5" />
+      <!-- PCB solder-pad circuit nodes (bottom) -->
+      <g class="spine-nodes">
+        <circle class="spine-node" data-at="0.06" cx="32" cy="40" r="4" />
+        <circle class="spine-node" data-at="0.24" cx="28" cy="195" r="4.5" />
+        <rect class="spine-node" data-at="0.52" x="43" y="424" width="10" height="10" rx="2" />
+        <rect class="spine-node" data-at="0.72" x="19" y="526" width="10" height="10" rx="2" />
+        <circle class="spine-node" data-at="0.88" cx="38" cy="630" r="4.5" />
+      </g>
+    </svg>
+  </aside>
+
+  <!-- Top Gradient Scrim Behind Sticky Floating Navbar (Prevents gap bleed) -->
+  <div class="nav-scrim" aria-hidden="true"></div>
+
+  <!-- Sleek 4-Control Floating Navbar -->
+  <header class="floating-nav liquid-glass" id="top-nav">
+    <a href="#canopy" class="nav-brand">
+      <span class="leaf-dot"></span>
+      <span>Kanishkar K</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#roots">Roots</a>
+      <a href="#terrarium">Skills</a>
+      <a href="#clearing">Projects</a>
+      <a href="#glade">Glade</a>
+      <a href="#campfire">Contact</a>
+    </nav>
+
+    <div class="nav-controls">
+      <!-- 1. Command Palette Trigger -->
+      <button id="cmd-trigger" class="icon-btn cmd-btn" title="Open Command Palette (Ctrl+K / Cmd+K)" aria-label="Open Command Palette">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        <span class="mono-label">K</span>
+      </button>
+
+      <!-- 2. Single Mode Switcher (Night / Day / Focus) -->
+      <button id="theme-toggle" class="theme-btn" title="Switch Mode: Bioluminescent Night / Daylight Forest / Recruiter Focus" aria-label="Cycle Display Mode">
+        <span id="theme-icon" class="icon-slot">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </span>
+        <span id="theme-label" class="hide-sm">Night</span>
+      </button>
+
+      <!-- 3. Audio Toggle (Strictly Muted by Default) -->
+      <button id="sound-toggle" class="icon-btn icon-only" title="Toggle Nature Soundscape (Muted by default)" aria-label="Toggle Ambient Sound" aria-pressed="false">
+        <span id="sound-icon" class="icon-slot">
+          <svg class="ui-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </span>
+      </button>
+
+      <!-- 4. Ecosystem Popover (Houses Call Flock, Sky Wish, Secrets X/8, Seasons & Blur Slider) -->
+      <button id="ecosystem-toggle" class="icon-btn ecosystem-nav-btn" title="Ecosystem Controls, Field Guide (0/8) &amp; Glass Settings" aria-label="Open Ecosystem Controls" aria-expanded="false" aria-controls="ecosystem-panel">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <span class="hide-sm">Ecosystem</span>
+        <span id="hud-count" class="hud-chip-mini">0/8</span>
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-toggle" class="icon-btn icon-only mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span id="mobile-menu-icon" class="icon-slot">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Unified Ecosystem Popover (Ambient Toys, Field Guide, Seasons & Glass Blur Slider) -->
+  <aside id="ecosystem-panel" class="settings-panel liquid-glass" aria-label="Ecosystem Controls &amp; Field Guide" hidden>
+    <div class="settings-head">
+      <strong class="head-with-icon">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        Living Ecosystem
+      </strong>
+      <button id="ecosystem-close" class="mini-close" aria-label="Close Ecosystem Panel">
+        <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Ambient Interactions -->
+    <div class="setting-group">
+      <span class="setting-label">Ambient Actions</span>
+      <div class="ambient-actions-row">
+        <button type="button" id="call-birds-btn" class="mini-pill action-pill">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/></svg>
+          <span>Call Flock</span>
+        </button>
+        <button type="button" id="wish-sky-btn" class="mini-pill action-pill">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          <span>Sky Wish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Liquid Glass Blur Slider -->
+    <div class="setting-group">
+      <div class="setting-row">
+        <label for="glass-blur-slider">Liquid Glass Blur</label>
+        <span id="blur-value" class="setting-val">20px</span>
+      </div>
+      <input type="range" id="glass-blur-slider" min="0" max="44" value="20" step="1" class="glass-slider" />
+    </div>
+
+    <!-- Auto-Cycle Seasons -->
+    <div class="setting-group">
+      <div class="setting-row">
+        <label for="auto-season-toggle">Auto-Cycle Seasons</label>
+        <input type="checkbox" id="auto-season-toggle" checked class="eco-switch" />
+      </div>
+      <div class="season-pills" role="group" aria-label="Select Season">
+        <button type="button" class="mini-pill active" data-season="spring">Spring</button>
+        <button type="button" class="mini-pill" data-season="summer">Summer</button>
+        <button type="button" class="mini-pill" data-season="monsoon">Monsoon</button>
+        <button type="button" class="mini-pill" data-season="autumn">Autumn</button>
+        <button type="button" class="mini-pill" data-season="winter">Winter</button>
+      </div>
+    </div>
+
+    <!-- Appearance Mode -->
+    <div class="setting-group">
+      <span class="setting-label">Display Mode</span>
+      <div class="theme-pills" role="group" aria-label="Display Mode">
+        <button type="button" class="mini-pill active" data-theme-pref="night">Night</button>
+        <button type="button" class="mini-pill" data-theme-pref="day">Day</button>
+        <button type="button" class="mini-pill" data-theme-pref="focus">Recruiter Focus</button>
+      </div>
+    </div>
+
+    <!-- Forest Secrets Progress -->
+    <div class="setting-group">
+      <div class="setting-row">
+        <span class="setting-label">Woodland Secrets</span>
+        <span id="guide-progress-label" class="setting-val">0 / 8</span>
+      </div>
+      <ul id="guide-list" class="guide-list"></ul>
+    </div>
+  </aside>
+
+  <!-- Mobile Quick Navigation Drawer -->
+  <nav id="mobile-drawer" class="mobile-drawer liquid-glass" aria-label="Mobile Navigation" hidden>
+    <a href="#canopy">Canopy</a>
+    <a href="#roots">Roots</a>
+    <a href="#terrarium">Skills</a>
+    <a href="#clearing">Projects</a>
+    <a href="#glade">Glade</a>
+    <a href="#campfire">Contact</a>
+  </nav>
+
+  <div class="eco-toast liquid-glass" id="eco-toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- 1. THE CANOPY (HERO) -->
+    <section id="canopy" class="canopy-section">
+      <!-- Interactive Overhanging Oak Branch with Perched Owl / Songbird -->
+      <div class="perched-branch-wrap">
+        <svg viewBox="0 0 360 220" class="branch-svg" aria-label="Interactive perched woodland bird on oak branch">
+          <defs>
+            <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4a3525" />
+              <stop offset="50%" stop-color="#352317" />
+              <stop offset="100%" stop-color="#22160e" />
+            </linearGradient>
+            <linearGradient id="leafCluster" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#065f46" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <path d="M0,45 Q90,78 180,68 T325,84" fill="none" stroke="url(#barkGrad)" stroke-width="18" stroke-linecap="round" />
+          <path d="M110,66 Q145,35 190,28" fill="none" stroke="url(#barkGrad)" stroke-width="8" stroke-linecap="round" />
+          <path d="M220,73 Q255,105 290,115" fill="none" stroke="url(#barkGrad)" stroke-width="6" stroke-linecap="round" />
+          <g class="swaying-leaves">
+            <ellipse cx="45" cy="36" rx="34" ry="18" fill="url(#leafCluster)" />
+            <ellipse cx="95" cy="24" rx="28" ry="16" fill="url(#leafCluster)" />
+            <ellipse cx="188" cy="24" rx="32" ry="16" fill="url(#leafCluster)" />
+            <ellipse cx="292" cy="112" rx="26" ry="14" fill="url(#leafCluster)" />
+          </g>
+          <g id="interactive-bird" class="interactive-creature" tabindex="0" role="button" aria-label="Click perched forest bird">
+            <path d="M222,74 L208,98 L224,94 Z" fill="#5c4033" />
+            <ellipse cx="238" cy="54" rx="18" ry="24" fill="#8b6b4f" />
+            <ellipse cx="238" cy="58" rx="12" ry="17" fill="#d6c5b3" />
+            <path d="M232,52 Q238,56 244,52 M231,60 Q238,64 245,60 M233,67 Q238,70 243,67" stroke="#8b6b4f" stroke-width="1.5" fill="none" />
+            <path id="bird-wing" d="M248,40 Q262,56 248,74 Q238,58 248,40 Z" fill="#6b4f39" />
+            <circle cx="238" cy="30" r="14" fill="#8b6b4f" />
+            <path d="M227,20 L223,11 L233,18 Z" fill="#6b4f39" />
+            <path d="M249,20 L253,11 L243,18 Z" fill="#6b4f39" />
+            <circle cx="232" cy="29" r="5.5" fill="#e7dccf" />
+            <circle cx="244" cy="29" r="5.5" fill="#e7dccf" />
+            <circle cx="232" cy="29" r="2.8" fill="#111" class="owl-eye" />
+            <circle cx="244" cy="29" r="2.8" fill="#111" class="owl-eye" />
+            <circle cx="233" cy="28" r="1" fill="#fff" />
+            <circle cx="245" cy="28" r="1" fill="#fff" />
+            <polygon points="236,33 240,33 238,38" fill="#f59e0b" />
+            <path d="M232,76 L230,80 M234,76 L234,80 M243,76 L241,80 M245,76 L246,80" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground Realistic Ferns & Tall Grass Silhouettes -->
+      <div class="foreground-flora" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="flora-svg">
+          <defs>
+            <linearGradient id="fernGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="var(--flora-tip)" />
+              <stop offset="100%" stop-color="var(--flora-base)" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#fernGrad)" d="M0,160 L0,115 Q35,65 70,125 Q95,55 125,130 Q175,85 220,138 Q290,75 350,142 Q430,90 510,145 Q610,105 720,140 Q830,85 930,142 Q1030,70 1120,135 Q1210,80 1295,130 Q1365,55 1440,110 L1440,160 Z" />
+        </svg>
+      </div>
+
+      <div class="canopy-content liquid-glass reveal-on-scroll">
+        <div class="eco-badge">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Erode, Tamil Nadu • Nandha College of Technology</span>
+        </div>
+
+        <h1 class="hero-title">Kanishkar K</h1>
+        <p class="hero-role">B.Tech IT Undergraduate (2nd Year) | Java, Python &amp; Full-Stack Builder</p>
+        <p class="hero-subtitle">
+          Building resilient systems, algorithmic solutions, and clean web applications—combining strong CS fundamentals (8.89 CGPA) with rapid product execution.
+        </p>
+
+        <div class="hero-metrics" aria-label="Profile Highlights">
+          <div class="metric-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>KSR Hackathon Winner</span>
+          </div>
+          <div class="metric-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>2× NPTEL Elite + Silver</span>
+          </div>
+          <div class="metric-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>8.89 CGPA</span>
+          </div>
+          <a href="https://leetcode.com/u/kanishkar12526/" target="_blank" rel="noopener" class="metric-pill metric-link">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>LeetCode: kanishkar12526</span>
+          </a>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#clearing" class="btn-primary magnetic-btn">
+            <span>Explore Projects</span>
+            <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button id="print-resume" class="btn-secondary liquid-pill magnetic-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Resume / PDF</span>
+          </button>
+        </div>
+
+        <div class="hero-socials" aria-label="Developer Links">
+          <a href="https://github.com/kanishkar12526" target="_blank" rel="noopener" class="social-icon-link" title="GitHub">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/kanishkar-karthikeyan-86299a383" target="_blank" rel="noopener" class="social-icon-link" title="LinkedIn">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://leetcode.com/u/kanishkar12526/" target="_blank" rel="noopener" class="social-icon-link" title="LeetCode">
+            <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>LeetCode</span>
+          </a>
+          <a href="mailto:kanishkar12526@gmail.com" class="social-icon-link" title="Email kanishkar12526@gmail.com">
+            <svg class="ui-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>kanishkar12526@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="whisper-wrap">
+          <div class="whisper-pills" role="group" aria-label="Profile Focus">
+            <button type="button" class="whisper-pill active" data-whisper="why">Overview</button>
+            <button type="button" class="whisper-pill" data-whisper="hackathon">Hackathon Story</button>
+            <button type="button" class="whisper-pill" data-whisper="emergency">Emergency Tech</button>
+            <button type="button" class="whisper-pill" data-whisper="mindset">Problem Solving</button>
+          </div>
+          <p id="whisper-text" class="whisper-card liquid-pill"></p>
+        </div>
+      </div>
+
+      <!-- Feathered Section Seam Gradient (Eliminates hard horizontal edge) -->
+      <div class="canopy-seam-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. SECTION 01 • THE ROOT SYSTEM (INTERACTIVE GROWTH RING INSPECTOR) -->
+    <section id="roots" class="section-container reveal-on-scroll">
+      <div class="section-header header-scrim">
+        <span class="section-tag">01 • The Root System</span>
+        <h2>Education, Honors &amp; Certifications</h2>
+        <p>Select any milestone node to inspect growth-ring telemetry, dates, skills gained, and verified credentials.</p>
+      </div>
+
+      <div class="roots-grid">
+        <div class="timeline-nodes" role="tablist" aria-label="Milestones">
+          <button class="root-node liquid-glass active" data-target="node-btech" role="tab" aria-selected="true">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year mono-label">Present • 2nd Year • 8.89 CGPA</span>
+              <h3>B.Tech Information Technology</h3>
+              <p>Nandha College of Technology, Erode</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-hack" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year mono-label">1st Place • Hackathon Winner</span>
+              <h3>KSR College of Engineering</h3>
+              <p>Built Medmitra — Medication Adherence App</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-nptel" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year mono-label">2× NPTEL • Elite + Silver</span>
+              <h3>Python (85%) &amp; IIT Roorkee EV Systems (80%)</h3>
+              <p>Joy of Computing + EV Charging &amp; Grid Integration</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-samsung" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year mono-label">Industrial Exposure</span>
+              <h3>Samsung Manufacturing Unit Visit</h3>
+              <p>Production engineering &amp; quality automation systems</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Interactive Concentric Growth Ring / Telemetry Core -->
+        <div class="root-detail-card liquid-glass" id="root-detail">
+          <div class="growth-core-wrap">
+            <svg id="growth-ring-svg" viewBox="0 0 180 180" class="growth-ring-svg" aria-hidden="true">
+              <circle class="gr-ring" data-ring="0" cx="90" cy="90" r="24" />
+              <circle class="gr-ring" data-ring="1" cx="90" cy="90" r="42" />
+              <circle class="gr-ring" data-ring="2" cx="90" cy="90" r="60" />
+              <circle class="gr-ring" data-ring="3" cx="90" cy="90" r="78" />
+              <circle class="gr-core" cx="90" cy="90" r="7" />
+              <circle id="gr-pulse-dot" cx="90" cy="66" r="4" />
+            </svg>
+            <div id="root-detail-content" class="root-detail-content">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Forest Floor Mushrooms & Hollow Squirrel -->
+      <div class="forest-floor-props">
+        <button id="interactive-squirrel" class="squirrel-stump interactive-creature" aria-label="Click tree stump hollow to wake squirrel">
+          <svg viewBox="0 0 130 90" width="118" height="82">
+            <path d="M22,82 Q28,48 34,34 L86,34 Q92,50 104,82 Z" fill="#4a3525" />
+            <ellipse cx="60" cy="34" rx="26" ry="8" fill="#7c5b3e" />
+            <ellipse cx="60" cy="34" rx="18" ry="5" fill="#9a7654" />
+            <path d="M26,76 Q36,68 44,78 Q56,70 68,80 Q82,72 98,78 L104,82 L22,82 Z" fill="#16a34a" opacity="0.85" />
+            <ellipse cx="60" cy="58" rx="12" ry="14" fill="#18100a" />
+            <g class="peeking-squirrel">
+              <path d="M68,62 Q88,48 82,30 Q74,34 72,48" fill="#c2410c" stroke="#9a3412" stroke-width="2" />
+              <ellipse cx="60" cy="58" rx="8" ry="9" fill="#ea580c" />
+              <polygon points="54,51 52,43 58,49" fill="#c2410c" />
+              <polygon points="62,49 67,43 66,51" fill="#c2410c" />
+              <circle cx="57" cy="56" r="1.6" fill="#111" />
+              <circle cx="63" cy="56" r="1.6" fill="#111" />
+              <circle cx="60" cy="60" r="1.5" fill="#111" />
+            </g>
+          </svg>
+          <span class="prop-hint">Tap hollow / trees</span>
+        </button>
+
+        <button class="mushroom-cluster interactive-creature" data-creature="mushrooms" aria-label="Click glowing forest mushrooms">
+          <svg viewBox="0 0 120 70" width="110" height="65">
+            <g class="shroom">
+              <rect x="26" y="34" width="10" height="28" rx="4" fill="#e5e7eb" />
+              <path d="M12,36 C12,16 50,16 50,36 Z" fill="#2dd4bf" />
+              <circle cx="24" cy="26" r="3" fill="#ccfbf1" />
+              <circle cx="36" cy="29" r="2" fill="#ccfbf1" />
+            </g>
+            <g class="shroom">
+              <rect x="64" y="42" width="8" height="20" rx="3" fill="#e5e7eb" />
+              <path d="M53,44 C53,28 83,28 83,44 Z" fill="#34d399" />
+              <circle cx="64" cy="36" r="2.2" fill="#d1fae5" />
+            </g>
+            <g class="shroom">
+              <rect x="92" y="46" width="6" height="16" rx="3" fill="#e5e7eb" />
+              <path d="M84,48 C84,36 106,36 106,48 Z" fill="#a78bfa" />
+            </g>
+          </svg>
+          <span class="prop-hint">Release spores</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 02 • THE TERRARIUM (TECHNICAL SKILLS) -->
+    <section id="terrarium" class="section-container reveal-on-scroll">
+      <div class="section-header header-scrim">
+        <span class="section-tag">02 • The Terrarium</span>
+        <h2>Technical Skills &amp; Craft</h2>
+        <p>Filter by domain or click any specimen card to inspect proficiency and stack context.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Skill categories">
+        <button class="filter-btn active" data-filter="all">All Skills</button>
+        <button class="filter-btn" data-filter="language">Languages</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="core">Leadership &amp; Logic</button>
+      </div>
+
+      <div class="terrarium-grid" id="skills-grid">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- 4. SECTION 03 • THE CLEARING (ALIVE BENTO-GRID PROJECTS) -->
+    <section id="clearing" class="section-container reveal-on-scroll">
+      <div class="section-header header-scrim">
+        <span class="section-tag">03 • The Clearing</span>
+        <h2>Engineering Bento Showcase</h2>
+        <p>Select any card to open the full Problem → Architecture → Tech Stack → Impact case study drawer.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bento 1 (Wide Featured): Disaster-Rescue COW -->
+        <article class="bento-card bento-wide tilt-card liquid-glass" data-open="cow" tabindex="0" role="button" aria-label="Open Disaster-Rescue Portable Mobile Network case study">
+          <div class="bento-visual cow-visual" aria-hidden="true">
+            <div class="cow-grid-bg"></div>
+            <svg viewBox="0 0 220 120" class="cow-svg">
+              <circle class="signal-ring r1" cx="110" cy="52" r="14" />
+              <circle class="signal-ring r2" cx="110" cy="52" r="28" />
+              <circle class="signal-ring r3" cx="110" cy="52" r="44" />
+              <!-- Portable Tower & Rover Node -->
+              <line x1="110" y1="52" x2="110" y2="92" stroke="var(--accent)" stroke-width="2.5" />
+              <path d="M98,92 L122,92 L114,72 L106,72 Z" fill="rgba(94,234,212,0.22)" stroke="var(--accent)" stroke-width="1.5" />
+              <circle cx="110" cy="52" r="4.5" fill="var(--accent)" />
+              <circle cx="52" cy="78" r="3" fill="var(--accent-warm)" />
+              <circle cx="172" cy="40" r="3" fill="var(--accent-warm)" />
+              <line x1="110" y1="52" x2="52" y2="78" stroke="rgba(251,191,36,0.45)" stroke-dasharray="3 3" stroke-width="1.2" />
+              <line x1="110" y1="52" x2="172" y2="40" stroke="rgba(251,191,36,0.45)" stroke-dasharray="3 3" stroke-width="1.2" />
+            </svg>
+            <span class="telemetry-pill mono-label">MESH RELAY • LIVE PULSE</span>
+          </div>
+          <div class="bento-body">
+            <span class="project-badge">Emergency Connectivity • Systems</span>
+            <h3>Disaster-Rescue Portable Mobile Network (COW)</h3>
+            <p>
+              Portable Cell-on-Wheels emergency mesh architecture restoring communication channels, victim telemetry, and rescue dispatch coordination in blackout disaster zones.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Emergency Mesh</span>
+              <span>Web Telemetry</span>
+            </div>
+            <span class="card-action liquid-pill">
+              <span>Inspect Case Study</span>
+              <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Bento 2: TCS CodeVita & LeetCode Algorithmic Engine -->
+        <article class="bento-card tilt-card liquid-glass" data-open="algo" tabindex="0" role="button" aria-label="Open Algorithmic Engine case study">
+          <div class="code-telemetry-box">
+            <div class="code-bar">
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="code-tab active" data-lang="java">Java</button>
+                <button type="button" class="code-tab" data-lang="python">Python</button>
+              </div>
+              <span class="mono-label complexity-badge" id="algo-complexity">O(V + E)</span>
+            </div>
+            <pre class="code-preview" id="algo-code-preview"><code>// Shortest rescue path (BFS)
+Queue&lt;Node&gt; q = new ArrayDeque&lt;&gt;();
+q.offer(source); dist[source] = 0;</code></pre>
+          </div>
+          <div class="bento-body">
+            <span class="project-badge">Algorithms • ID: kanishkar12526</span>
+            <h3>TCS CodeVita &amp; LeetCode Engine</h3>
+            <p>
+              Systematic graph, DP, and greedy optimization practice powering fast runtime complexity under competitive constraints.
+            </p>
+            <div class="project-tags">
+              <span>Java</span>
+              <span>Python</span>
+              <span>C++</span>
+            </div>
+            <span class="card-action liquid-pill">
+              <span>Inspect Case Study</span>
+              <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Bento 3: Medmitra (1st Place Hackathon Winner) -->
+        <article class="bento-card tilt-card liquid-glass" data-open="medmitra" tabindex="0" role="button" aria-label="Open Medmitra case study">
+          <div class="bento-visual med-visual" aria-hidden="true">
+            <svg viewBox="0 0 200 90" class="med-svg">
+              <path d="M12,48 L52,48 L66,20 L82,74 L98,32 L112,56 L124,48 L188,48" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="154" cy="48" r="14" fill="rgba(94,234,212,0.12)" stroke="var(--accent)" stroke-width="1.5" />
+              <path d="M154,41 V48 L159,51" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span class="telemetry-pill mono-label">ADHERENCE • 1ST PLACE KSR</span>
+          </div>
+          <div class="bento-body">
+            <span class="project-badge">1st Place • KSR Hackathon</span>
+            <h3>Medmitra — Medication Adherence App</h3>
+            <p>
+              Patient-first dosage scheduler and caregiver alert companion built under 24-hour hackathon pressure.
+            </p>
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>HTML5/CSS3</span>
+              <span>Healthcare UX</span>
+            </div>
+            <span class="card-action liquid-pill">
+              <span>Inspect Case Study</span>
+              <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <!-- Bento 4: Liquid-Glass & Interactive UI Lab -->
+        <article class="bento-card bento-wide tilt-card liquid-glass" data-open="uilab" tabindex="0" role="button" aria-label="Open Liquid-Glass UI Lab case study">
+          <div class="bento-visual uilab-visual">
+            <canvas id="ui-lab-canvas" aria-hidden="true"></canvas>
+            <div class="mini-refract-lens">
+              <span class="mono-label">OPTICAL REFRACTION LAB</span>
+              <small>Move cursor to bend light</small>
+            </div>
+          </div>
+          <div class="bento-body">
+            <span class="project-badge">Frontend Craft • Graphics</span>
+            <h3>Liquid-Glass &amp; Interactive UI Lab</h3>
+            <p>
+              HiDPI HTML5 Canvas particle physics, feathered atmospheric blending, and specular Fresnel glass shaders built cleanly in vanilla web standards.
+            </p>
+            <div class="project-tags">
+              <span>Canvas 2D</span>
+              <span>CSS Glassmorphism</span>
+              <span>Web Audio API</span>
+            </div>
+            <span class="card-action liquid-pill">
+              <span>Inspect Case Study</span>
+              <svg class="ui-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 04 • THE WILDLIFE GLADE & POND -->
+    <section id="glade" class="section-container glade-section reveal-on-scroll">
+      <div class="section-header header-scrim">
+        <span class="section-tag">04 • The Wildlife Glade &amp; Pond</span>
+        <h2>Living Woodland Sanctuary</h2>
+        <p>Click the spotted deer or red fox, and move your cursor across the pond to ripple the water and guide the koi fish.</p>
+      </div>
+
+      <div class="glade-stage liquid-glass">
+        <div class="glade-legend liquid-pill">Hover pond to ripple • Click deer, fox &amp; flowers</div>
+        <canvas id="pond-canvas" aria-label="Interactive forest pond with swimming koi fish and water ripples"></canvas>
+
+        <button id="interactive-deer" class="glade-creature deer-creature interactive-creature" aria-label="Click woodland deer">
+          <svg viewBox="0 0 180 150" width="165" height="138">
+            <defs>
+              <linearGradient id="deerCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b47b48" />
+                <stop offset="100%" stop-color="#7c4d2b" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="88" cy="140" rx="46" ry="7" fill="rgba(0,0,0,0.28)" />
+            <path d="M62,92 L58,136 M74,94 L72,137 M108,92 L112,136 M118,90 L124,136" stroke="#6b3e1f" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M50,68 Q40,60 44,53 Q52,60 54,68 Z" fill="#f3e8d9" />
+            <ellipse cx="88" cy="78" rx="38" ry="21" fill="url(#deerCoat)" />
+            <circle cx="75" cy="72" r="2.4" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="88" cy="68" r="2.2" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="96" cy="76" r="2.5" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="82" cy="81" r="2" fill="#f5e6d3" opacity="0.85" />
+            <g class="deer-head-group">
+              <path d="M114,72 Q128,46 132,32 L144,36 Q138,60 124,84 Z" fill="url(#deerCoat)" />
+              <ellipse cx="142" cy="32" rx="14" ry="9" transform="rotate(-12 142 32)" fill="#a86e3d" />
+              <ellipse cx="130" cy="21" rx="8" ry="4" transform="rotate(-38 130 21)" fill="#8c572c" />
+              <ellipse cx="138" cy="19" rx="7" ry="3.5" transform="rotate(-18 138 19)" fill="#d6a57c" />
+              <path d="M134,24 Q128,8 118,4 M126,14 L120,15 M139,23 Q142,8 150,3 M143,12 L149,13"
+                    fill="none" stroke="#e5d5b7" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="146" cy="30" r="2.1" fill="#111" />
+              <circle cx="155" cy="33" r="2.3" fill="#1f1610" />
+            </g>
+          </svg>
+          <span class="creature-tag">Woodland Deer</span>
+        </button>
+
+        <button id="interactive-fox" class="glade-creature fox-creature interactive-creature" aria-label="Click woodland fox">
+          <svg viewBox="0 0 150 110" width="135" height="100">
+            <ellipse cx="76" cy="98" rx="40" ry="6" fill="rgba(0,0,0,0.28)" />
+            <path d="M44,72 Q12,62 10,44 Q28,44 48,64 Z" fill="#ea580c" />
+            <path d="M10,44 Q18,44 22,52 Q12,53 10,44 Z" fill="#fff7ed" />
+            <path d="M55,78 L53,96 M65,79 L64,97 M92,78 L95,96 M101,76 L105,96" stroke="#292524" stroke-width="4.5" stroke-linecap="round" />
+            <ellipse cx="78" cy="70" rx="28" ry="15" fill="#ea580c" />
+            <ellipse cx="95" cy="72" rx="12" ry="11" fill="#fff7ed" />
+            <g class="fox-head">
+              <polygon points="94,50 100,32 108,48" fill="#c2410c" />
+              <polygon points="106,48 114,31 119,50" fill="#c2410c" />
+              <ellipse cx="109" cy="54" rx="15" ry="11" fill="#ea580c" />
+              <path d="M98,58 Q112,66 125,57 Q112,68 98,58 Z" fill="#fff7ed" />
+              <circle cx="111" cy="52" r="2" fill="#111" />
+              <circle cx="124" cy="56" r="2.2" fill="#111" />
+            </g>
+          </svg>
+          <span class="creature-tag">Red Fox</span>
+        </button>
+
+        <button class="glade-wildflowers interactive-creature" data-creature="wildflowers" aria-label="Click glade wildflowers">
+          <svg viewBox="0 0 110 70" width="105" height="65">
+            <path d="M25,65 Q23,42 20,25 M55,65 Q56,38 58,18 M85,65 Q87,44 90,28" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" />
+            <circle cx="20" cy="23" r="8" fill="#fbbf24" />
+            <circle cx="20" cy="23" r="3.5" fill="#78350f" />
+            <circle cx="58" cy="17" r="9.5" fill="#f472b6" />
+            <circle cx="58" cy="17" r="4" fill="#fef08a" />
+            <circle cx="90" cy="26" r="7.5" fill="#60a5fa" />
+            <circle cx="90" cy="26" r="3" fill="#fef08a" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 05 • THE CAMPFIRE (CONTACT) -->
+    <section id="campfire" class="section-container campfire-section reveal-on-scroll">
+      <div class="campfire-ambient-light" aria-hidden="true"></div>
+      <div class="section-header header-scrim">
+        <span class="section-tag">05 • The Campfire</span>
+        <h2>Gather &amp; Connect</h2>
+        <p>Click the campfire to stoke the flames and launch embers, or reach out directly below.</p>
+      </div>
+
+      <div class="campfire-layout">
+        <div class="campfire-links">
+          <button id="interactive-campfire" class="campfire-visual interactive-creature" aria-label="Click to stoke campfire flames">
+            <canvas id="campfire-canvas" aria-hidden="true"></canvas>
+            <span class="campfire-hint mono-label">Click fire to stoke</span>
+          </button>
+
+          <div class="contact-list">
+            <a href="mailto:kanishkar12526@gmail.com" class="contact-item liquid-glass">
+              <span class="contact-orb">
+                <svg class="ui-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div class="contact-info">
+                <strong>Email</strong>
+                <small>kanishkar12526@gmail.com</small>
+              </div>
+              <svg class="ui-icon contact-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a href="tel:+919994144461" class="contact-item liquid-glass">
+              <span class="contact-orb">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div class="contact-info">
+                <strong>Phone</strong>
+                <small>+91 9994144461</small>
+              </div>
+              <svg class="ui-icon contact-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/kanishkar-karthikeyan-86299a383" target="_blank" rel="noopener" class="contact-item liquid-glass">
+              <span class="contact-orb">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </span>
+              <div class="contact-info">
+                <strong>LinkedIn</strong>
+                <small>kanishkar-karthikeyan-86299a383</small>
+              </div>
+              <svg class="ui-icon contact-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a href="https://leetcode.com/u/kanishkar12526/" target="_blank" rel="noopener" class="contact-item liquid-glass">
+              <span class="contact-orb">
+                <svg class="ui-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div class="contact-info">
+                <strong>LeetCode</strong>
+                <small>kanishkar12526</small>
+              </div>
+              <svg class="ui-icon contact-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a href="https://instagram.com/kanishkar12526" target="_blank" rel="noopener" class="contact-item liquid-glass">
+              <span class="contact-orb">
+                <svg class="ui-icon" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </span>
+              <div class="contact-info">
+                <strong>Instagram</strong>
+                <small>@kanishkar12526</small>
+              </div>
+              <svg class="ui-icon contact-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <form class="signal-form liquid-glass" id="contact-form">
+          <h3>Send a Direct Message</h3>
+          <label>
+            Your Name
+            <input type="text" required placeholder="e.g., Recruiter / Collaborator" />
+          </label>
+          <label>
+            Your Email
+            <input type="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Message
+            <textarea rows="4" required placeholder="Let's build something meaningful..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary magnetic-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span>Send Message</span>
+          </button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Engineering Case Study Drawer -->
+  <div id="case-study-drawer" class="drawer-backdrop" hidden>
+    <aside class="drawer-panel liquid-glass" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-top">
+        <span id="drawer-badge" class="project-badge"></span>
+        <button id="drawer-close" class="modal-close" aria-label="Close Case Study">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h3 id="drawer-title"></h3>
+      <p id="drawer-subtitle" class="drawer-subtitle"></p>
+
+      <div class="case-study-sections">
+        <div class="cs-block">
+          <span class="cs-label mono-label">01 // PROBLEM</span>
+          <p id="cs-problem"></p>
+        </div>
+        <div class="cs-block">
+          <span class="cs-label mono-label">02 // SYSTEM ARCHITECTURE</span>
+          <p id="cs-architecture"></p>
+        </div>
+        <div class="cs-block">
+          <span class="cs-label mono-label">03 // TECH STACK</span>
+          <div id="cs-stack" class="project-tags"></div>
+        </div>
+        <div class="cs-block">
+          <span class="cs-label mono-label">04 // IMPACT &amp; LINKS</span>
+          <ul id="cs-impact" class="modal-list"></ul>
+          <div id="cs-links" class="cs-links"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Spotlight Developer Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="command-palette" class="cmd-backdrop" hidden>
+    <div class="cmd-modal liquid-glass" role="dialog" aria-modal="true" aria-label="Developer Command Palette">
+      <div class="cmd-input-row">
+        <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-search" placeholder="Search actions, sections, links, or themes..." autocomplete="off" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Kanishkar K • B.Tech IT • Nandha College of Technology, Erode • Press <kbd class="inline-kbd">Ctrl+K</kbd> for quick actions</p>
+  </footer>
+
+  <!-- Dedicated True One-Page ATS-Friendly Print Resume (Visible ONLY during @media print) -->
+  <section class="ats-print-sheet" aria-hidden="true">
+    <header class="ats-header">
+      <h1>KANISHKAR K</h1>
+      <p>Erode, Tamil Nadu, India | +91 9994144461 | kanishkar12526@gmail.com | LinkedIn: linkedin.com/in/kanishkar-karthikeyan-86299a383 | LeetCode: kanishkar12526 | GitHub: github.com/kanishkar12526</p>
+    </header>
+
+    <div class="ats-section">
+      <h2>EDUCATION</h2>
+      <div class="ats-row">
+        <strong>B.Tech in Information Technology — Nandha College of Technology, Erode</strong>
+        <span>2nd Year (Present) | CGPA: 8.89</span>
+      </div>
+    </div>
+
+    <div class="ats-section">
+      <h2>TECHNICAL SKILLS</h2>
+      <p><strong>Programming Languages:</strong> Python, Java, C, C++, JavaScript</p>
+      <p><strong>Web &amp; Frontend:</strong> HTML5, CSS3, Responsive UI, Canvas 2D</p>
+      <p><strong>Core Strengths:</strong> Data Structures &amp; Algorithms (LeetCode / TCS CodeVita prep), Logical Thinking, Team Leadership</p>
+    </div>
+
+    <div class="ats-section">
+      <h2>PROJECTS</h2>
+      <div class="ats-item">
+        <div class="ats-row">
+          <strong>Disaster-Rescue Portable Mobile Network (COW) &amp; Relief System</strong>
+          <span>Python, Web Telemetry, Emergency Systems</span>
+        </div>
+        <ul>
+          <li>Engineered a portable Cell-on-Wheels (COW) emergency coordination workflow to restore communication links and track victim locations in disaster-struck zones.</li>
+        </ul>
+      </div>
+      <div class="ats-item">
+        <div class="ats-row">
+          <strong>Medmitra — Medication Adherence &amp; Reminder Application</strong>
+          <span>JavaScript, HTML5, CSS3 | 1st Place — KSR Hackathon</span>
+        </div>
+        <ul>
+          <li>Led team architecture and UI design to deliver a patient-centric medicine scheduling and dosage alert app within 24-hour hackathon constraints.</li>
+        </ul>
+      </div>
+      <div class="ats-item">
+        <div class="ats-row">
+          <strong>TCS CodeVita &amp; LeetCode Algorithmic Practice Engine</strong>
+          <span>Java, Python, C++ | ID: kanishkar12526</span>
+        </div>
+        <ul>
+          <li>Implemented optimized graph traversal, dynamic programming, and greedy algorithms for competitive programming readiness.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ats-section">
+      <h2>HONORS, CERTIFICATIONS &amp; INDUSTRIAL EXPOSURE</h2>
+      <ul>
+        <li><strong>1st Place Winner — KSR College of Engineering Hackathon:</strong> Built Medmitra (Medicine Reminder App).</li>
+        <li><strong>NPTEL Elite + Silver (85%):</strong> The Joy of Computing using Python.</li>
+        <li><strong>NPTEL Elite + Silver (80%):</strong> Electric Vehicle: Its Components, Charging Infrastructure and Grid Integration Solution (IIT Roorkee).</li>
+        <li><strong>Industrial Visit — Samsung Manufacturing Unit:</strong> Observed automated assembly workflows, quality engineering, and hardware production lines.</li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
