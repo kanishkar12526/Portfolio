@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-weather="clear">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanishkar K — Living Forest Ecosystem Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-Viewport Interactive Atmospheric & Wildlife Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="forest-canvas" aria-hidden="true"></canvas>
+  <canvas id="wildlife-canvas" aria-hidden="true"></canvas>
+
+  <!-- Living Scroll-Growing Vine on Left Edge -->
+  <aside class="scroll-vine" aria-hidden="true">
+    <svg viewBox="0 0 60 600" preserveAspectRatio="none" class="vine-svg">
+      <defs>
+        <linearGradient id="vineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4ade80" />
+          <stop offset="50%" stop-color="#22c55e" />
+          <stop offset="100%" stop-color="#15803d" />
+        </linearGradient>
+      </defs>
+      <path id="vine-path" d="M30,0 C12,80 48,140 28,220 C10,300 48,380 26,460 C14,520 38,560 30,600"
+            fill="none" stroke="url(#vineGrad)" stroke-width="3.5" stroke-linecap="round" />
+      <!-- Sprouting Vine Leaves -->
+      <g class="vine-leaves" fill="#4ade80">
+        <path class="vine-leaf" data-at="0.14" d="M25,85 C8,75 5,92 22,95 Z" />
+        <path class="vine-leaf" data-at="0.28" d="M33,170 C50,158 54,176 35,180 Z" />
+        <path class="vine-leaf" data-at="0.45" d="M22,270 C5,258 4,276 20,280 Z" />
+        <path class="vine-leaf" data-at="0.62" d="M34,370 C52,358 55,376 36,380 Z" />
+        <path class="vine-leaf" data-at="0.78" d="M22,470 C4,458 4,478 21,482 Z" />
+        <circle class="vine-blossom" data-at="0.92" cx="30" cy="555" r="5" fill="#fbbf24" />
+      </g>
+    </svg>
+  </aside>
+
+  <!-- Floating Navigation -->
+  <header class="floating-nav liquid-glass" id="top-nav">
+    <a href="#canopy" class="nav-brand">
+      <span class="leaf-dot"></span>
+      <span>Kanishkar K</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#roots">Roots</a>
+      <a href="#terrarium">Terrarium</a>
+      <a href="#clearing">Clearing</a>
+      <a href="#glade">Wildlife Glade</a>
+      <a href="#campfire">Campfire</a>
+    </nav>
+
+    <div class="nav-controls">
+      <button id="weather-toggle" class="icon-btn" title="Change Weather (Clear / Rain / Autumn)" aria-label="Change Weather">
+        <span id="weather-icon">🍃</span>
+        <span id="weather-label" class="hide-sm">Breeze</span>
+      </button>
+      <button id="sound-toggle" class="icon-btn" title="Toggle Nature Soundscape" aria-label="Toggle Ambient Sound">
+        <span id="sound-icon">🔇</span>
+      </button>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle Day/Night Ecosystem">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label" class="hide-sm">Night</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Wildlife Discovery HUD -->
+  <div class="explorer-hud liquid-glass" id="explorer-hud" title="Interact with birds, animals, pond, mushrooms & campfire!">
+    <span class="hud-icon">🦉</span>
+    <span id="hud-count">Wildlife Spotted: 0 / 6</span>
+  </div>
+  <div class="eco-toast liquid-glass" id="eco-toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- 1. THE CANOPY (HERO) -->
+    <section id="canopy" class="canopy-section">
+      <!-- Interactive Overhanging Oak Branch with Perched Owl / Songbird -->
+      <div class="perched-branch-wrap">
+        <svg viewBox="0 0 360 220" class="branch-svg" aria-label="Interactive perched woodland bird on oak branch">
+          <defs>
+            <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4a3525" />
+              <stop offset="50%" stop-color="#352317" />
+              <stop offset="100%" stop-color="#22160e" />
+            </linearGradient>
+            <linearGradient id="leafCluster" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#065f46" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <!-- Oak Branch -->
+          <path d="M0,45 Q90,78 180,68 T325,84" fill="none" stroke="url(#barkGrad)" stroke-width="18" stroke-linecap="round" />
+          <path d="M110,66 Q145,35 190,28" fill="none" stroke="url(#barkGrad)" stroke-width="8" stroke-linecap="round" />
+          <path d="M220,73 Q255,105 290,115" fill="none" stroke="url(#barkGrad)" stroke-width="6" stroke-linecap="round" />
+          <!-- Foliage on Branch -->
+          <g class="swaying-leaves">
+            <ellipse cx="45" cy="36" rx="34" ry="18" fill="url(#leafCluster)" />
+            <ellipse cx="95" cy="24" rx="28" ry="16" fill="url(#leafCluster)" />
+            <ellipse cx="188" cy="24" rx="32" ry="16" fill="url(#leafCluster)" />
+            <ellipse cx="292" cy="112" rx="26" ry="14" fill="url(#leafCluster)" />
+          </g>
+          <!-- Interactive Perched Owl / Songbird -->
+          <g id="interactive-bird" class="interactive-creature" tabindex="0" role="button" aria-label="Click perched forest bird">
+            <!-- Tail -->
+            <path d="M222,74 L208,98 L224,94 Z" fill="#5c4033" />
+            <!-- Body -->
+            <ellipse cx="238" cy="54" rx="18" ry="24" fill="#8b6b4f" />
+            <ellipse cx="238" cy="58" rx="12" ry="17" fill="#d6c5b3" />
+            <!-- Breast Feathers -->
+            <path d="M232,52 Q238,56 244,52 M231,60 Q238,64 245,60 M233,67 Q238,70 243,67" stroke="#8b6b4f" stroke-width="1.5" fill="none" />
+            <!-- Wing -->
+            <path id="bird-wing" d="M248,40 Q262,56 248,74 Q238,58 248,40 Z" fill="#6b4f39" />
+            <!-- Head & Ear Tufts -->
+            <circle cx="238" cy="30" r="14" fill="#8b6b4f" />
+            <path d="M227,20 L223,11 L233,18 Z" fill="#6b4f39" />
+            <path d="M249,20 L253,11 L243,18 Z" fill="#6b4f39" />
+            <!-- Facial Disc & Eyes -->
+            <circle cx="232" cy="29" r="5.5" fill="#e7dccf" />
+            <circle cx="244" cy="29" r="5.5" fill="#e7dccf" />
+            <circle cx="232" cy="29" r="2.8" fill="#111" class="owl-eye" />
+            <circle cx="244" cy="29" r="2.8" fill="#111" class="owl-eye" />
+            <circle cx="233" cy="28" r="1" fill="#fff" />
+            <circle cx="245" cy="28" r="1" fill="#fff" />
+            <!-- Beak & Talons -->
+            <polygon points="236,33 240,33 238,38" fill="#f59e0b" />
+            <path d="M232,76 L230,80 M234,76 L234,80 M243,76 L241,80 M245,76 L246,80" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground Realistic Ferns & Tall Grass Silhouettes -->
+      <div class="foreground-flora" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="flora-svg">
+          <defs>
+            <linearGradient id="fernGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="var(--flora-tip)" />
+              <stop offset="100%" stop-color="var(--flora-base)" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#fernGrad)" d="M0,160 L0,115 Q35,65 70,125 Q95,55 125,130 Q175,85 220,138 Q290,75 350,142 Q430,90 510,145 Q610,105 720,140 Q830,85 930,142 Q1030,70 1120,135 Q1210,80 1295,130 Q1365,55 1440,110 L1440,160 Z" />
+        </svg>
+      </div>
+
+      <div class="canopy-content liquid-glass">
+        <div class="eco-badge">🌿 Erode, Tamil Nadu • B.Tech IT (2nd Year)</div>
+        <h1 class="hero-title">Kanishkar K</h1>
+        <p class="hero-subtitle">
+          Cultivating logical solutions, resilient systems, and human-centered software—growing from
+          <strong>Nandha College of Technology</strong>.
+        </p>
+        <div class="hero-metrics" aria-label="Profile Highlights">
+          <div class="metric-pill"><span>🎓</span> B.Tech IT • 2nd Year</div>
+          <div class="metric-pill"><span>🏆</span> KSR Hackathon Winner</div>
+          <div class="metric-pill"><span>🥈</span> 2× NPTEL Elite + Silver</div>
+          <div class="metric-pill"><span>🧩</span> LeetCode: kanishkar12526</div>
+        </div>
+        <div class="hero-actions">
+          <a href="#roots" class="btn-primary">Explore the Ecosystem</a>
+          <button id="call-birds-btn" class="btn-secondary liquid-pill">🐦 Call Flock</button>
+          <button id="print-resume" class="btn-secondary liquid-pill">📄 Print / Save PDF</button>
+        </div>
+        <div class="scroll-hint">
+          Click the sky birds, perched owl, mushrooms, pond &amp; campfire • Move cursor to stir wind &amp; fireflies
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE ROOT SYSTEM (EDUCATION, HACKATHON & CERTIFICATIONS) -->
+    <section id="roots" class="section-container">
+      <div class="section-header">
+        <span class="section-tag">01 • The Root System</span>
+        <h2>Education, Honors &amp; Certifications</h2>
+        <p>Click any tree growth ring below to inspect the milestone beneath the canopy.</p>
+      </div>
+
+      <div class="roots-grid">
+        <div class="timeline-nodes" role="tablist" aria-label="Milestones">
+          <button class="root-node liquid-glass active" data-target="node-btech" role="tab" aria-selected="true">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year">Present • 2nd Year</span>
+              <h3>B.Tech Information Technology</h3>
+              <p>Nandha College of Technology, Erode</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-hack" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year">Hackathon Winner 🏆</span>
+              <h3>KSR College of Engineering</h3>
+              <p>Built Medmitra — Medicine Reminder App</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-nptel1" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year">NPTEL • Elite + Silver (85%)</span>
+              <h3>The Joy of Computing using Python</h3>
+              <p>Algorithmic thinking &amp; Pythonic problem solving</p>
+            </div>
+          </button>
+
+          <button class="root-node liquid-glass" data-target="node-nptel2" role="tab" aria-selected="false">
+            <span class="ring-pulse"></span>
+            <div class="node-meta">
+              <span class="node-year">NPTEL • Elite + Silver (80%)</span>
+              <h3>Electric Vehicle: Its Components, Charging Infrastructure and Grid Integration Solution</h3>
+              <p>Sustainable mobility &amp; EV charging solutions</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="root-detail-card liquid-glass" id="root-detail">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+
+      <!-- Interactive Forest Floor Mushrooms -->
+      <div class="forest-floor-props">
+        <button class="mushroom-cluster interactive-creature" data-creature="mushrooms" aria-label="Click glowing forest mushrooms">
+          <svg viewBox="0 0 120 70" width="110" height="65">
+            <g class="shroom">
+              <rect x="26" y="34" width="10" height="28" rx="4" fill="#e5e7eb" />
+              <path d="M12,36 C12,16 50,16 50,36 Z" fill="#2dd4bf" />
+              <circle cx="24" cy="26" r="3" fill="#ccfbf1" />
+              <circle cx="36" cy="29" r="2" fill="#ccfbf1" />
+            </g>
+            <g class="shroom">
+              <rect x="64" y="42" width="8" height="20" rx="3" fill="#e5e7eb" />
+              <path d="M53,44 C53,28 83,28 83,44 Z" fill="#34d399" />
+              <circle cx="64" cy="36" r="2.2" fill="#d1fae5" />
+            </g>
+            <g class="shroom">
+              <rect x="92" y="46" width="6" height="16" rx="3" fill="#e5e7eb" />
+              <path d="M84,48 C84,36 106,36 106,48 Z" fill="#a78bfa" />
+            </g>
+          </svg>
+          <span class="prop-hint">Click to release spores ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. THE TERRARIUM (SKILLS) -->
+    <section id="terrarium" class="section-container">
+      <div class="section-header">
+        <span class="section-tag">02 • The Terrarium</span>
+        <h2>Botanical Skills &amp; Craft</h2>
+        <p>Filter the flora or click any specimen card to release pollen and inspect its growth.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Skill categories">
+        <button class="filter-btn active" data-filter="all">All Flora</button>
+        <button class="filter-btn" data-filter="language">Languages</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="core">Leadership &amp; Logic</button>
+      </div>
+
+      <div class="terrarium-grid" id="skills-grid">
+        <!-- Populated by script.js -->
+      </div>
+    </section>
+
+    <!-- 4. THE CLEARING (PROJECTS) -->
+    <section id="clearing" class="section-container">
+      <div class="section-header">
+        <span class="section-tag">03 • The Clearing</span>
+        <h2>Field Journal &amp; Projects</h2>
+        <p>Tilt the field journals with your cursor or open them for detailed expedition notes.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card tilt-card liquid-glass" data-project="disaster">
+          <div class="project-badge">Emergency Tech</div>
+          <h3>Disaster Relief System</h3>
+          <p>
+            A rapid-response coordination system designed to help locate, alert, and save people during natural disasters and critical emergencies.
+          </p>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>Web</span>
+            <span>Emergency Response</span>
+          </div>
+          <button class="card-action liquid-pill" data-open="disaster">Read Field Notes →</button>
+        </article>
+
+        <article class="project-card tilt-card liquid-glass" data-project="medmitra">
+          <div class="project-badge">🏆 Hackathon Winner</div>
+          <h3>Medmitra</h3>
+          <p>
+            An intuitive medicine reminder application that won first place at the KSR College of Engineering Hackathon, helping patients stay on schedule.
+          </p>
+          <div class="project-tags">
+            <span>Healthcare</span>
+            <span>JavaScript</span>
+            <span>UX Design</span>
+          </div>
+          <button class="card-action liquid-pill" data-open="medmitra">Read Field Notes →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4.5 INTERACTIVE WILDLIFE GLADE & REFLECTIVE FOREST POND -->
+    <section id="glade" class="section-container glade-section">
+      <div class="section-header">
+        <span class="section-tag">04 • The Wildlife Glade &amp; Pond</span>
+        <h2>Living Woodland Sanctuary</h2>
+        <p>Click the grazing deer or woodland fox, and move your cursor across the pond to ripple the water and guide the koi fish.</p>
+      </div>
+
+      <div class="glade-stage liquid-glass">
+        <div class="glade-legend liquid-pill">✨ Hover pond to ripple • Click deer, fox &amp; flowers</div>
+        <!-- Interactive Pond Canvas -->
+        <canvas id="pond-canvas" aria-label="Interactive forest pond with swimming koi fish and water ripples"></canvas>
+
+        <!-- Interactive Woodland Deer -->
+        <button id="interactive-deer" class="glade-creature deer-creature interactive-creature" aria-label="Click woodland deer">
+          <svg viewBox="0 0 180 150" width="165" height="138">
+            <defs>
+              <linearGradient id="deerCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b47b48" />
+                <stop offset="100%" stop-color="#7c4d2b" />
+              </linearGradient>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="88" cy="140" rx="46" ry="7" fill="rgba(0,0,0,0.28)" />
+            <!-- Legs -->
+            <path d="M62,92 L58,136 M74,94 L72,137 M108,92 L112,136 M118,90 L124,136" stroke="#6b3e1f" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Tail -->
+            <path d="M50,68 Q40,60 44,53 Q52,60 54,68 Z" fill="#f3e8d9" />
+            <!-- Body -->
+            <ellipse cx="88" cy="78" rx="38" ry="21" fill="url(#deerCoat)" />
+            <!-- Fawn Spots -->
+            <circle cx="75" cy="72" r="2.4" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="88" cy="68" r="2.2" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="96" cy="76" r="2.5" fill="#f5e6d3" opacity="0.85" />
+            <circle cx="82" cy="81" r="2" fill="#f5e6d3" opacity="0.85" />
+            <!-- Neck & Head Group (Animates on click/hover) -->
+            <g class="deer-head-group">
+              <path d="M114,72 Q128,46 132,32 L144,36 Q138,60 124,84 Z" fill="url(#deerCoat)" />
+              <!-- Head -->
+              <ellipse cx="142" cy="32" rx="14" ry="9" transform="rotate(-12 142 32)" fill="#a86e3d" />
+              <!-- Ears -->
+              <ellipse cx="130" cy="21" rx="8" ry="4" transform="rotate(-38 130 21)" fill="#8c572c" />
+              <ellipse cx="138" cy="19" rx="7" ry="3.5" transform="rotate(-18 138 19)" fill="#d6a57c" />
+              <!-- Antlers -->
+              <path d="M134,24 Q128,8 118,4 M126,14 L120,15 M139,23 Q142,8 150,3 M143,12 L149,13"
+                    fill="none" stroke="#e5d5b7" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Eye & Nose -->
+              <circle cx="146" cy="30" r="2.1" fill="#111" />
+              <circle cx="155" cy="33" r="2.3" fill="#1f1610" />
+            </g>
+          </svg>
+          <span class="creature-tag">Woodland Deer</span>
+        </button>
+
+        <!-- Interactive Red Fox -->
+        <button id="interactive-fox" class="glade-creature fox-creature interactive-creature" aria-label="Click woodland fox">
+          <svg viewBox="0 0 150 110" width="135" height="100">
+            <ellipse cx="76" cy="98" rx="40" ry="6" fill="rgba(0,0,0,0.28)" />
+            <!-- Fluffy Tail -->
+            <path d="M44,72 Q12,62 10,44 Q28,44 48,64 Z" fill="#ea580c" />
+            <path d="M10,44 Q18,44 22,52 Q12,53 10,44 Z" fill="#fff7ed" />
+            <!-- Legs -->
+            <path d="M55,78 L53,96 M65,79 L64,97 M92,78 L95,96 M101,76 L105,96" stroke="#292524" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Body -->
+            <ellipse cx="78" cy="70" rx="28" ry="15" fill="#ea580c" />
+            <ellipse cx="95" cy="72" rx="12" ry="11" fill="#fff7ed" />
+            <!-- Head -->
+            <g class="fox-head">
+              <polygon points="94,50 100,32 108,48" fill="#c2410c" />
+              <polygon points="106,48 114,31 119,50" fill="#c2410c" />
+              <ellipse cx="109" cy="54" rx="15" ry="11" fill="#ea580c" />
+              <path d="M98,58 Q112,66 125,57 Q112,68 98,58 Z" fill="#fff7ed" />
+              <circle cx="111" cy="52" r="2" fill="#111" />
+              <circle cx="124" cy="56" r="2.2" fill="#111" />
+            </g>
+          </svg>
+          <span class="creature-tag">Red Fox</span>
+        </button>
+
+        <!-- Glade Wildflowers (Clickable) -->
+        <button class="glade-wildflowers interactive-creature" data-creature="wildflowers" aria-label="Click glade wildflowers">
+          <svg viewBox="0 0 110 70" width="105" height="65">
+            <path d="M25,65 Q23,42 20,25 M55,65 Q56,38 58,18 M85,65 Q87,44 90,28" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" />
+            <circle cx="20" cy="23" r="8" fill="#fbbf24" />
+            <circle cx="20" cy="23" r="3.5" fill="#78350f" />
+            <circle cx="58" cy="17" r="9.5" fill="#f472b6" />
+            <circle cx="58" cy="17" r="4" fill="#fef08a" />
+            <circle cx="90" cy="26" r="7.5" fill="#60a5fa" />
+            <circle cx="90" cy="26" r="3" fill="#fef08a" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. THE CAMPFIRE (CONTACT) -->
+    <section id="campfire" class="section-container campfire-section">
+      <div class="section-header">
+        <span class="section-tag">05 • The Campfire</span>
+        <h2>Gather &amp; Connect</h2>
+        <p>Click the campfire to stoke the flames and launch glowing embers, or connect below.</p>
+      </div>
+
+      <div class="campfire-layout">
+        <div class="campfire-links">
+          <button id="interactive-campfire" class="campfire-visual interactive-creature" aria-label="Click to stoke campfire flames">
+            <div class="fire-glow"></div>
+            <div class="flame flame-outer"></div>
+            <div class="flame flame-mid"></div>
+            <div class="flame flame-inner"></div>
+            <div class="logs"></div>
+            <div class="stones">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="campfire-hint">Click fire to stoke 🔥</span>
+          </button>
+
+          <div class="contact-list">
+            <a href="mailto:kanishkar12526@gmail.com" class="contact-item liquid-glass">
+              <span class="contact-orb">✉️</span>
+              <div class="contact-info">
+                <strong>Email</strong>
+                <small>kanishkar12526@gmail.com</small>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="tel:+919994144461" class="contact-item liquid-glass">
+              <span class="contact-orb">📞</span>
+              <div class="contact-info">
+                <strong>Phone</strong>
+                <small>+91 9994144461</small>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="https://leetcode.com/u/kanishkar12526/" target="_blank" rel="noopener" class="contact-item liquid-glass">
+              <span class="contact-orb">🧩</span>
+              <div class="contact-info">
+                <strong>LeetCode</strong>
+                <small>kanishkar12526</small>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+            <a href="https://instagram.com/kanishkar12526" target="_blank" rel="noopener" class="contact-item liquid-glass">
+              <span class="contact-orb">📸</span>
+              <div class="contact-info">
+                <strong>Instagram</strong>
+                <small>@kanishkar12526</small>
+              </div>
+              <span class="contact-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="signal-form liquid-glass" id="contact-form">
+          <h3>Send a Smoke Signal</h3>
+          <label>
+            Your Name
+            <input type="text" required placeholder="e.g., Recruiter / Collaborator" />
+          </label>
+          <label>
+            Your Email
+            <input type="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Message
+            <textarea rows="4" required placeholder="Let's build something meaningful..."></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Send Signal 🔥</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal-content liquid-glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" aria-label="Close modal">✕</button>
+      <span id="modal-badge" class="project-badge"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <ul id="modal-highlights" class="modal-list"></ul>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Crafted in the Living Forest Ecosystem • Kanishkar K • Erode, India</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
